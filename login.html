@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in to TaskBuddy</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f7f8f9;font:15px/1.5 system-ui,sans-serif;color:#16191f}
+main{display:grid;grid-template-columns:360px 460px;gap:24px;justify-content:center;padding:24px}h1{grid-column:1/-1;text-align:center;margin:12px}
+form,aside{border-radius:16px;padding:28px}form{background:#fff;box-shadow:0 2px 12px #0002}aside{background:#161d26;color:#fff}aside b{display:block;font-size:2.2rem;line-height:1.2;color:#ff9900}
+label{display:block;font-weight:600}input{width:100%;padding:10px;margin:4px 0 14px;font:inherit;border:1px solid #7d8998;border-radius:8px}
+button{width:100%;padding:10px;font:inherit;font-weight:600;border-radius:99px;border:1px solid #0972d3;background:#fff;color:#0972d3;cursor:pointer;margin-top:10px}
+.go{background:#ff9900;border-color:#ff9900;color:#16191f}fieldset{border:0;padding:0;margin:0}[hidden]{display:none}#error{color:#d91515}
+@media(max-width:880px){main{grid-template-columns:1fr}aside{display:none}}body{background:radial-gradient(circle at 15% 20%,#3346d3 0,transparent 45%),radial-gradient(circle at 85% 85%,#ff990055 0,transparent 40%),#0b1020;display:grid;place-items:center;padding:20px}
+main{grid-template-columns:minmax(0,480px) minmax(0,420px);gap:0;padding:0;width:min(900px,100%);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px #0009;animation:rise .6s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+h1{display:none}form,aside{border-radius:0;padding:44px}form{box-shadow:none}h2{font-size:2rem;margin:0}#hint{color:#545b64}
+aside{order:-1;background:linear-gradient(150deg,#172554,#3346d3);display:flex;flex-direction:column;justify-content:center}
+aside b{color:#fff;font-size:2.6rem}.brand{font-weight:800;font-size:1.3rem;color:#ffb84d;margin-bottom:28px}
+.card{background:#ffffff1a;border:1px solid #fff3;border-radius:14px;padding:12px 16px;margin-top:12px;animation:float 5s ease-in-out infinite}.card:nth-of-type(2){animation-delay:1.2s}.card:nth-of-type(3){animation-delay:2.4s}
+@keyframes float{50%{transform:translateY(-6px)}}
+.bar{display:flex;gap:8px;margin:18px 0}.bar i{flex:1;height:6px;border-radius:9px;background:#e4e7ee;transition:.4s}
+body:not([data-step]) .bar i:first-child,body[data-step="1"] .bar i:nth-child(-n+2),body[data-step="2"] .bar i{background:#ff9900}
+input{padding:14px;border-radius:12px;background:#f7f8fc;border-color:#c5cbdc}input:focus{outline:3px solid #3346d355;border-color:#3346d3}#code{letter-spacing:.6em;text-align:center;font-size:1.4rem}
+button{padding:13px;transition:.2s}button:hover{transform:translateY(-2px);box-shadow:0 8px 18px #0002}.go{background:linear-gradient(90deg,#ffb020,#ff8a00);border:0}
+@media(max-width:880px){main{grid-template-columns:1fr;width:min(440px,100%)}aside{display:none}h1{display:block}form{padding:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>TaskBuddy</h1>
+<form id="f" novalidate><h2 id="title">Sign in</h2><p id="hint">Step 1 of 3: your email</p><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<fieldset id="s0"><label>Email address<input id="email" type="email" required autocomplete="email"></label></fieldset>
+<fieldset id="s1" hidden><label>Password<input id="password" type="password" required minlength="8"></label></fieldset>
+<fieldset id="s2" hidden><label>6-digit code<input id="code" inputmode="numeric" maxlength="6" required autocomplete="one-time-code"></label></fieldset>
+<p id="error" role="alert"></p><button class="go">Next</button>
+<button type="button" id="mode">Create a new account</button><button type="button" onclick="location.reload()">Start again</button></form>
+<aside><div class="brand">TaskBuddy</div><b>Never miss a deadline.</b><p>Tasks, priorities and multiple reminders in one secure place.</p><div class="card">Deadline tracking with countdowns</div><div class="card">Up to 5 reminders per task</div><div class="card">One-time code at every sign-in</div></aside></main>
+<script>
+let step=0,register=false;
+const show=hint=>{[s0,s1,s2].forEach((s,i)=>s.hidden=i!=step);document.getElementById("hint").textContent=hint;mode.hidden=step>0;document.body.dataset.step=step};
+mode.onclick=()=>{register=!register;title.textContent=register?"Create account":"Sign in";mode.textContent=register?"I already have an account":"Create a new account"};
+async function post(url,data){const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+ const j=await r.json().catch(()=>({error:"Something went wrong. Try again."}));if(!r.ok)throw Error(j.error);return j}
+f.onsubmit=async e=>{e.preventDefault();error.textContent="";const input=[email,password,code][step];if(!input.reportValidity())return;
+ try{if(step==0){step=1;show("Step 2 of 3: your password")}
+ else if(step==1){await post(register?"/register":"/login",{email:email.value,password:password.value});step=2;
+  show("Step 3 of 3: enter your code (when running locally, it is in the terminal)")}
+ else{await post("/verify",{otp:code.value});location="/app"}}catch(x){error.textContent=x.message}};
+</script></body></html>

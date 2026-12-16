@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskBuddy: never miss a deadline</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;color:#172554;background:#eef2fb}
+.wrap{max-width:1080px;margin:auto;padding:0 24px}
+.top{background:#172554;color:#fff;padding-bottom:72px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:48px;font-weight:800;font-size:1.3rem}
+a.btn{display:inline-block;background:#ffe45c;color:#172554;text-decoration:none;font-weight:600;font-size:1rem;padding:12px 24px;border-radius:99px}
+a.btn:hover{filter:brightness(1.07)}a:focus-visible{outline:3px solid #8c9bff;outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.05;margin:0 0 20px}
+.stack div{background:#fff;color:#172554;border-radius:16px;padding:16px 20px;margin-bottom:14px;border-left:8px solid #3346d3;box-shadow:0 18px 40px #0005}
+.stack div:nth-child(1){border-color:#c0264b;transform:rotate(-2deg)}.stack div:nth-child(3){transform:rotate(2deg)}
+.stack small{display:block;color:#5b668a}
+h2{font-size:2rem;margin:56px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-left:0;list-style:none}
+.grid li{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 24px #17255414}
+.grid b{display:block;font-size:1.2rem}
+footer{text-align:center;padding:48px 24px}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><div class="wrap">
+<nav><span>TaskBuddy</span><a class="btn" href="/app">Open my tasks</a></nav>
+<div class="hero"><div><h1>Know what's due before it's late.</h1>
+<p>Keep assignments and personal tasks in one place, set a deadline and a priority, and get an email reminder in time.</p>
+<a class="btn" href="/app">Add your first task</a></div>
+<div class="stack" aria-label="Example tasks">
+<div><b>Pay exam fee</b><small>Overdue by 20 hours</small></div>
+<div><b>Submit DBMS assignment</b><small>24 hours left, high priority</small></div>
+<div><b>Prepare seminar slides</b><small>10 days left</small></div>
+</div></div></div></div>
+<main class="wrap">
+<h2>How it works</h2>
+<ol class="grid"><li><b>1. Add a task</b>Give it a title, priority and deadline.</li>
+<li><b>2. Set a reminder</b>Choose when the email should arrive.</li>
+<li><b>3. Track progress</b>Move it from Pending to In Progress to Completed.</li></ol>
+<h2>Built for busy weeks</h2>
+<ul class="grid"><li><b>Deadline view</b>Overdue and today's tasks come first.</li>
+<li><b>Priority highlights</b>High priority work stands out.</li>
+<li><b>Any screen</b>The layout fits laptops and phones.</li></ul>
+</main>
+<footer><a class="btn" href="/app">Open my tasks</a></footer>
+</body></html>
