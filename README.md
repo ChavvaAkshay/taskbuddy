@@ -1,5 +1,9 @@
 # TaskBuddy
 
+**[Scrapbook edition](scrapbook/)** includes the interactive task board, daily planner, calendar, progress charts and an AWS CloudFormation deployment. [Build and deployment guide](scrapbook/README.md).
+
+The instructions below apply to the original edition in this directory.
+
 ## Run locally (no AWS needed, no emails)
     pip install -r requirements.txt
     flask --app app run
