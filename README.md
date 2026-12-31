@@ -2,6 +2,14 @@
 
 **[Scrapbook edition](scrapbook/)** includes the interactive task board, daily planner, calendar, progress charts and an AWS CloudFormation deployment. [Build and deployment guide](scrapbook/README.md).
 
+## Project documents
+
+- [Original abstract (PDF)](docs/TaskBuddy_Project_Abstract.pdf)
+- [Project report (PDF)](docs/TaskBuddy.pdf)
+- [Editable project report (Word)](docs/TaskBuddy.docx)
+
+## Original edition
+
 The instructions below apply to the original edition in this directory.
 
 ## Run locally (no AWS needed, no emails)
